@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>aspect-snap</title>
+  <style>
+    :root { --bg:#141118; --card:#1e1a24; --fg:#f0eaf7; --muted:#a295b3; --accent:#c084fc; --border:#322b3d; }
+    * { box-sizing:border-box; }
+    body { margin:0; font-family:system-ui,sans-serif; background:var(--bg); color:var(--fg); padding:32px 16px; }
+    main { max-width:680px; margin:0 auto; background:var(--card); border:1px solid var(--border); border-radius:12px; padding:24px; }
+    h1 { margin:0 0 6px; font-size:1.45rem; }
+    p { margin:0 0 18px; color:var(--muted); }
+    label { display:flex; flex-direction:column; gap:6px; margin-bottom:12px; font-size:0.86rem; color:var(--muted); }
+    input, textarea { background:var(--bg); color:var(--fg); border:1px solid var(--border); border-radius:8px; padding:9px 10px; font-size:0.95rem; font-family:inherit; }
+    button { background:var(--accent); color:#fff; border:0; border-radius:8px; padding:8px 14px; font-weight:600; cursor:pointer; margin-bottom:12px; }
+    pre { background:var(--bg); border:1px solid var(--border); border-radius:8px; padding:14px; overflow:auto; white-space:pre-wrap; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>aspect-snap</h1>
+    <p>Video and canvas aspect ratio finder with nearest standard frame sizes</p>
+    <label>Width<input id="w" type="number" value="1920" /></label>
+     <label>Height<input id="h" type="number" value="1080" /></label>
+     <pre id="out"></pre>
+  </main>
+  <script>
+    const gcd=(a,b)=>b?gcd(b,a%b):a;function go(){const W=+w.value||1,H=+h.value||1,g=gcd(W,H);out.textContent=`Ratio: ${W/g}:${H/g} (${(W/H).toFixed(4)})\nPixels: ${(W*H).toLocaleString()}\nHalf-res: ${Math.round(W/2)}x${Math.round(H/2)}`;}w.oninput=h.oninput=go;go();
+  </script>
+</body>
+</html>
